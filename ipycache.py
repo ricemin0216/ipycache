@@ -117,8 +117,7 @@ def load_vars(path, vars):
     with open(path, 'rb') as f:
         # Load the variables from the cache.
         try:
-            restricted_loads(f.read())
-            cache = pickle.load(f)
+            cache = restricted_loads(f.read())
         except EOFError as e:
             cache={}
             #raise IOError(str(e))
